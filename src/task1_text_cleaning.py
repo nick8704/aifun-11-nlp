@@ -26,6 +26,11 @@ def clean_and_tokenize(text: str) -> List[str]:
     Returns:
     list: A list of tokens (words).
     """
+    if not text or not isinstance(text, str):
+      return[]
+    
+    cleaned_text = re.sub(r"[^\w\s]", "", text.lower())
+    tokens = [token for token in word_tokenize(cleaned_text) if token.isalnum() or "_" in token]
    
     return tokens
 
