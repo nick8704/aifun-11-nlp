@@ -3,4 +3,4 @@ numpy==1.26.4
 scikit-learn
 nltk
 gensim
-pytest
+pytest==8.3.4
