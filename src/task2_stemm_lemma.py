@@ -24,6 +24,18 @@ def stem_and_lemmatize(tokens: List[str]) -> Dict[str, List[str]]:
     Returns:
     dict: A dictionary with original, stemmed, and lemmatized tokens.
     """
+    if not tokens:
+        return {
+        "original": [],
+        "stemmed": [],
+        "lemmatized": []
+    }
+        
+    stemmer = PorterStemmer()
+    lemmatizer = WordNetLemmatizer()
+    
+    stemmed = [stemmer.stem(token) for token in tokens]
+    lemmatized = [lemmatizer.lemmatize(token) for token in tokens]
     
     return {
         "original": tokens,
