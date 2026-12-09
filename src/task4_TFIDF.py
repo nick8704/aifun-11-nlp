@@ -22,6 +22,19 @@ def calculate_tfidf(texts: List[str]) -> pd.DataFrame:
     Returns:
     DataFrame: A DataFrame representing the TF-IDF model.
     """
+    if not texts:
+        return pd.DataFrame()
+    
+    vectorizer = TfidfVectorizer()
+    try:
+        matrix = vectorizer.fit_transform(texts)
+    except ValueError:
+        return pd.DataFrame(index=range(len(texts)))
+    
+    df = pd.DataFrame(
+        matrix.toarray(),
+        columns=vectorizer.get_feature_names_out()
+    )
     
     return df
 
