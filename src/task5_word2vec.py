@@ -46,6 +46,19 @@ def train_word2vec(sentences: List[List[str]]) -> Word2Vec:
     Word2Vec: A trained Word2Vec model.
     """
     # Initialize and train the Word2Vec model
+    if not sentences:
+       raise ValueError("sentences must not be empty")
+    
+    model = Word2Vec(
+       sentences=sentences,
+       vector_size=100,
+       window=5,
+       min_count=1,
+       workers=4,
+       sg=1,
+       seed=42,
+       epochs=20
+    )
    
     return model
 
@@ -80,6 +93,12 @@ def find_similar_words(model: Word2Vec, word: str) -> List[Tuple[str, float]]:
     Returns:
     list: A list of tuples with similar words and their similarity scores.
     """
+    if not word or word not in model.wv.key_to_index:
+       return []
+    
+    similar_words = model.wv.most_similar(word, topn=5)
+    model = [(similar_word, float(score)) for similar_word, score in similar_words]
+    
     return model
 
 
